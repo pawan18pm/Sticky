@@ -31,6 +31,14 @@ Keys: `0`-`8` jump to a stage, `Space` plays, `H` hides labels, `R` records and 
     node render.mjs ghat.mp4
     node render.mjs shots 3 19 41     # or just some still frames, by second
 
+## Soundtrack
+
+`soundtrack.py` synthesises the music and sound effects from scratch and places them on the stage times. If you change the stage lengths in `scene.js`, change `T` here to match.
+
+    pip install numpy scipy
+    python3 soundtrack.py soundtrack.wav
+    ffmpeg -i ghat.mp4 -i soundtrack.wav -c:v copy -c:a aac -b:a 384k -shortest ghat-with-sound.mp4
+
 ## Easy things to change
 
 - Stage names, captions and lengths: `STAGES` (seconds are the third value)

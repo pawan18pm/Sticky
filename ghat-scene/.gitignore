@@ -2,3 +2,5 @@ node_modules
 package*.json
 *.mp4
 shots
+*.wav
+__pycache__
