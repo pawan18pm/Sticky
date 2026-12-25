@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ghat at dusk</title>
+<meta name="claude:search" content="An interactive 3D riverside ghat with a red stone temple, built up in nine stages from plain boxes to a cinematic night scene. Each stage adds one 3D technique: procedural modeling, PBR materials, instancing, shadow mapping, a water shader, emissive lighting, particle systems, bloom and color grading. Play the sequence or jump to a stage.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wght@400..800&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#160d1c;--ink:#fbeedd;--mute:#b9a2ae;--gold:#ffc52e;--panel:#25162c}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.4 "Anek Latin",system-ui,sans-serif;display:grid;grid-template-columns:auto minmax(0,340px);justify-content:center;align-items:center;gap:clamp(20px,4vw,56px);padding:16px;overflow-x:clip}
+#frame{position:relative;height:calc(100vh - 32px);height:calc(100dvh - 32px);aspect-ratio:9/16;background:#0b0711;border-radius:14px;overflow:hidden}
+canvas{display:block;width:100%;height:100%}
+#msg{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:24px;background:#0b0711;transition:opacity .5s}
+#msg.off{opacity:0;pointer-events:none}
+h1{font-size:34px;line-height:1.05;margin:0 0 6px;font-weight:700}
+p{margin:0 0 18px;color:var(--mute)}
+ol{list-style:none;margin:0 0 18px;padding:0}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-height:44px;border-radius:10px}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+li button{display:flex;gap:14px;align-items:center;width:100%;text-align:left;padding:4px 10px}
+li button:hover{background:var(--panel)}
+li b{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--panel);font-weight:700;line-height:1;padding-top:3px}
+li button[aria-current=true]{background:var(--panel)}
+li button[aria-current=true] b{background:var(--gold);color:#20101c}
+#acts{display:flex;gap:10px;flex-wrap:wrap}
+#acts button{padding:4px 18px;background:var(--panel)}
+#acts #play{background:var(--gold);color:#20101c;font-weight:700}
+#note{font-size:15px;margin:14px 0 0;min-height:2.8em}
+@media(max-width:760px){html,body{height:auto}body{display:block;padding:0 0 24px}#frame{height:auto;width:min(100%,calc(78vh*9/16));border-radius:0;margin:0 auto 16px}#side{padding:0 16px}ol{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:2px}li button{padding:0;justify-content:center}li span{display:none}}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"}}</script>
+</head>
+<body>
+<div id="frame"><canvas id="c" aria-label="3D scene of an Indian riverside ghat"></canvas><div id="msg">Building the ghat…</div></div>
+<div id="side">
+<h1>Ghat at dusk</h1>
+<p>One scene, eight keywords, added one at a time.</p>
+<ol id="list"></ol>
+<div id="acts"><button id="play">Play</button><button id="labels">Hide labels</button><button id="rec">Record</button></div>
+<p id="note">Keys: 0–8 jump to a stage, Space plays, H hides labels, R records.</p>
+</div>
+<script type="module" src="./scene.js"></script>
+</body>
+</html>
