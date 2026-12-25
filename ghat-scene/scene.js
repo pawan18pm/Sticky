@@ -372,11 +372,14 @@ const crowd = new THREE.Group(); scene.add(crowd); const crowdSets = []; const p
   const legs = body([[0, .19, .13, .7], [.2, .2, .14, .6], [.6, .19, .14, .3]], 6, .12), seat = [[0, .44, .4, .4], [.12, .46, .4, .4], [.26, .3, .24, .3], [.42, .19, .15, .1], [.62, .2, .14, 0], [.78, .21, .125, 0], [.87, .13, .09, 0], [.92, .06, .06, 0]];
   const skinM = new THREE.MeshStandardMaterial({ roughness: .7 }), clothM = new THREE.MeshStandardMaterial({ roughness: .88, side: 2 }), hairM = new THREE.MeshStandardMaterial({ roughness: .5 });
   const head = y => [ball(0, y, .015, .1, .128, .112), limb([0, y - .22, 0], [0, y - .08, 0], .045)];
+  const dot = (x, y, z, sx, sy, sz) => new THREE.SphereGeometry(1, 7, 5).applyMatrix4(M4(x, y, z, 0, [sx, sy, sz]));
+  const face = (y, z, veil) => [-1, 1].flatMap(s => [dot(s * .036, y + .012, z, .0125, .0145, .008), dot(s * .038, y + .042, z - .002, .021, .0045, .007)]).concat(dot(0, y - .052, z - .004, .021, .005, .007), veil ? [] : [dot(0, y - .034, z, .03, .007, .008)]);
   const V = {
-    sari: { cloth: mg([body(sari, 11, .09), limb([.2, 1.33, 0], [.25, 1.06, .04], .052), limb([-.2, 1.33, 0], [-.25, 1.06, .04], .052)]), trim: mg([body([[.5, .235, .19, .5, -.02], [.95, .19, .15, .2, -.02], [1.3, .215, .14, 0, -.01], [1.47, .13, .125, 0, 0, -.03], [1.66, .142, .152, 0, 0, -.035], [1.77, .1, .11, 0, 0, -.035], [1.8, .02, .02, 0, 0, -.03]].map(r => r), 9, .06)]), skin: mg([ball(0, 1.62, .06, .1, .125, .1), limb([.25, 1.04, .04], [.12, .98, .2], .036), limb([-.25, 1.04, .04], [-.12, .98, .2], .036)]), hair: mg([ball(0, 1.68, .012, .108, .085, .11)]) },
-    man: { cloth: mg([body(kurta, 7, .08), limb([.21, 1.36, 0], [.27, 1.04, .02], .055), limb([-.21, 1.36, 0], [-.27, 1.04, .02], .055), legs.clone()]), trim: mg([new THREE.TorusGeometry(.098, .05, 8, 16).applyMatrix4(M4(0, 1.735, 0, 0, 1, 1.45)), ball(0, 1.76, 0, .1, .07, .1), limb([.12, 1.43, .08], [-.17, .98, .13], .045), limb([.12, 1.43, -.06], [-.17, .98, -.12], .045)]), skin: mg([...head(1.63), limb([.27, 1.02, .02], [.24, .8, .12], .036), limb([-.27, 1.02, .02], [-.24, .8, .12], .036), ball(.08, .03, .08, .05, .035, .12), ball(-.08, .03, .08, .05, .035, .12)]), hair: mg([ball(0, 1.665, -.02, .104, .1, .108)]) },
-    youth: { cloth: mg([body(kurta, 7, .08), limb([.21, 1.36, 0], [.26, 1.08, .03], .055), limb([-.21, 1.36, 0], [-.26, 1.08, .03], .055)]), trim: mg([legs.clone(), limb([.1, 1.44, .05], [.12, .95, .13], .05), limb([-.1, 1.44, .05], [-.12, .95, .13], .05)]), skin: mg([...head(1.63), limb([.26, 1.06, .03], [.05, 1.12, .2], .036), limb([-.26, 1.06, .03], [-.05, 1.12, .2], .036), ball(.08, .03, .08, .05, .035, .12), ball(-.08, .03, .08, .05, .035, .12)]), hair: mg([ball(0, 1.69, -.022, .11, .1, .118)]) },
-    seated: { cloth: mg([body(seat, 5, .1), limb([.2, .8, 0], [.28, .5, .08], .055), limb([-.2, .8, 0], [-.28, .5, .08], .055)]), trim: mg([limb([.13, .88, .07], [-.16, .45, .15], .05), limb([.13, .88, -.06], [-.16, .45, -.12], .05)]), skin: mg([...head(1.08), limb([.28, .48, .08], [.16, .32, .28], .036), limb([-.28, .48, .08], [-.16, .32, .28], .036)]), hair: mg([ball(0, 1.135, -.02, .108, .098, .114), ball(0, 1.22, -.05, .05)]) },
+    sari: { cloth: mg([body(sari, 11, .09), limb([.2, 1.33, 0], [.25, 1.06, .04], .052), limb([-.2, 1.33, 0], [-.25, 1.06, .04], .052)]), trim: mg([body([[.5, .235, .19, .5, -.02], [.95, .19, .15, .2, -.02], [1.3, .215, .14, 0, -.01], [1.47, .13, .125, 0, 0, -.03], [1.66, .142, .152, 0, 0, -.035], [1.77, .1, .11, 0, 0, -.035], [1.8, .02, .02, 0, 0, -.03]].map(r => r), 9, .06)]), skin: mg([ball(0, 1.62, .06, .1, .125, .1), limb([.25, 1.04, .04], [.12, .98, .2], .036), limb([-.25, 1.04, .04], [-.12, .98, .2], .036)]), hair: mg([ball(0, 1.68, .012, .108, .085, .11), ...face(1.62, .154, true)]) },
+    man: { cloth: mg([body(kurta, 7, .08), limb([.21, 1.36, 0], [.27, 1.04, .02], .055), limb([-.21, 1.36, 0], [-.27, 1.04, .02], .055), legs.clone()]), trim: mg([new THREE.TorusGeometry(.098, .05, 8, 16).applyMatrix4(M4(0, 1.735, 0, 0, 1, 1.45)), ball(0, 1.76, 0, .1, .07, .1), limb([.12, 1.43, .08], [-.17, .98, .13], .045), limb([.12, 1.43, -.06], [-.17, .98, -.12], .045)]), skin: mg([...head(1.63), limb([.27, 1.02, .02], [.24, .8, .12], .036), limb([-.27, 1.02, .02], [-.24, .8, .12], .036), ball(.08, .03, .08, .05, .035, .12), ball(-.08, .03, .08, .05, .035, .12)]), hair: mg([ball(0, 1.665, -.02, .104, .1, .108), ...face(1.63, .12)]) },
+    youth: { cloth: mg([body(kurta, 7, .08), limb([.21, 1.36, 0], [.26, 1.08, .03], .055), limb([-.21, 1.36, 0], [-.26, 1.08, .03], .055)]), trim: mg([legs.clone(), limb([.1, 1.44, .05], [.12, .95, .13], .05), limb([-.1, 1.44, .05], [-.12, .95, .13], .05)]), skin: mg([...head(1.63), limb([.26, 1.06, .03], [.05, 1.12, .2], .036), limb([-.26, 1.06, .03], [-.05, 1.12, .2], .036), ball(.08, .03, .08, .05, .035, .12), ball(-.08, .03, .08, .05, .035, .12)]), hair: mg([ball(0, 1.69, -.022, .11, .1, .118), ...face(1.63, .12, true)]) },
+    priest: { cloth: mg([body(kurta, 7, .08), limb([-.21, 1.36, 0], [-.26, 1.08, .03], .055)]), trim: mg([legs.clone(), limb([.1, 1.44, .05], [.12, .95, .13], .05), limb([-.1, 1.44, .05], [-.12, .95, .13], .05), dot(0, 1.695, .118, .006, .024, .006)]), skin: mg([...head(1.63), dot(0, 1.622, .128, .014, .022, .014), limb([-.26, 1.06, .03], [-.1, 1.2, .24], .036), ball(-.09, 1.21, .25, .04, .045, .04), ball(.08, .03, .08, .05, .035, .12), ball(-.08, .03, .08, .05, .035, .12)]), hair: mg([ball(0, 1.69, -.022, .11, .1, .118), ...face(1.63, .12)]) },
+    seated: { cloth: mg([body(seat, 5, .1), limb([.2, .8, 0], [.28, .5, .08], .055), limb([-.2, .8, 0], [-.28, .5, .08], .055)]), trim: mg([limb([.13, .88, .07], [-.16, .45, .15], .05), limb([.13, .88, -.06], [-.16, .45, -.12], .05)]), skin: mg([...head(1.08), limb([.28, .48, .08], [.16, .32, .28], .036), limb([-.28, .48, .08], [-.16, .32, .28], .036)]), hair: mg([ball(0, 1.135, -.02, .108, .098, .114), ball(0, 1.22, -.05, .05), ...face(1.08, .12)]) },
   };
   const bright = ['#d42a4a', '#e8641c', '#f2b21c', '#1f8f6a', '#2a6fc0', '#8a35a8', '#e0408c', '#c81e2e', '#14a0a0', '#f08a1c', '#5a3fb0', '#9ec22c'], light = ['#f3ead8', '#fffaf0', '#e8dcc2', '#f7e2b0', '#cfe0ea', '#f2c9a0', '#e07a2a', '#b8d0a8'], skinC = ['#8a5638', '#9c6644', '#7a4a30', '#a87350', '#6b3f28'];
   const people = []; const ok = (x, z, d) => {
@@ -386,11 +389,11 @@ const crowd = new THREE.Group(); scene.add(crowd); const crowdSets = []; const p
     if (Math.abs(x) < 2.5 && z < -2.9 && z > -8) return false;
     return people.every(p => Math.hypot(p.x - x, p.z - z) > d); };
   // five priests on the tables, six people resting under umbrellas, the rest scattered over the steps
-  for (const x of [-4.6, -2.3, 0, 2.3, 4.6]) people.push({ kind: 'youth', x, z: -1.8, y: PLAT + .35, ry: 0, s: 1.12, c: '#f0761a', t: '#fff2d8', priest: 1 });
+  for (const x of [-4.6, -2.3, 0, 2.3, 4.6]) people.push({ kind: 'priest', x, z: -1.8, y: PLAT + .35, ry: 0, s: 1.12, c: '#f0761a', t: '#fff2d8', priest: 1 });
   for (const [x, z] of scene.userData.umb) people.push({ kind: 'seated', x, z: z + .4, y: groundY(z) + .24, ry: -Math.sign(x) * .5, s: 1.12, c: '#f2791c', t: '#a3202a' });
   let guard = 0; while (people.length < 200 && guard++ < 60000) { const z = guard % 4 === 0 ? rr(-6, -3.1) : rr(-27.5, -6.2), step = z > STEP0 ? z : STEP0 - (Math.floor((STEP0 - z) / RUN) + .5) * RUN, lim = 7 + (-z) * .19, x = rr(-lim, lim); if (!ok(x, step, .62)) continue; const kind = pick(['sari', 'sari', 'sari', 'man', 'man', 'youth', 'youth', 'seated']); const toRiver = R() < .62; people.push({ kind, x, z: step + rr(-.12, .12), y: groundY(step), ry: (toRiver ? 0 : Math.PI) + rr(-.8, .8), s: rr(.92, 1.12), c: kind === 'sari' ? pick(bright) : pick(R() < .6 ? light : bright), t: kind === 'sari' ? pick(bright) : pick(bright) }); }
   scene.userData.people = people.length;
-  people.forEach((p, i) => { p.i = i; p.delay = clamp((-p.z / 27) * .62 + R() * .3); p.ph = R() * 6.28; p.sk = pick(skinC); p.hr = R() < .12 ? '#c9c4bc' : '#17100e'; if (p.priest) priests.push(p); });
+  people.forEach((p, i) => { p.i = i; p.delay = clamp((-p.z / 27) * .62 + R() * .3); p.ph = R() * 6.28; p.sk = pick(skinC); p.hr = R() < .12 ? '#c9c4bc' : '#17100e'; if (p.priest) { p.sk = '#8a5638'; p.hr = '#17100e'; priests.push(p); } });
   for (const k in V) { const list = people.filter(p => p.kind === k), ms = Object.entries(V[k]).map(([part, geo]) => { const m = inst(geo, part === 'skin' ? skinM : part === 'hair' ? hairM : clothM, list, crowd, p => part === 'cloth' ? p.c : part === 'trim' ? p.t : part === 'skin' ? p.sk : p.hr); m.castShadow = m.receiveShadow = true; return m; }); crowdSets.push({ list, ms }); }
 }
 function poseCrowd(w, t) { for (const { list, ms } of crowdSets) { list.forEach((p, i) => { const g = ss(0, 1, (w * 1.35 - p.delay) / .3), pop = g * (1 + .16 * Math.sin(g * Math.PI)); O.position.set(p.x, p.y, p.z); O.rotation.set(Math.sin(t * .9 + p.ph) * .018, p.ry + Math.sin(t * .5 + p.ph) * .07, Math.sin(t * 1.1 + p.ph * 2) * .02); O.scale.set(p.s * pop, p.s * pop, p.s * pop); O.updateMatrix(); for (const m of ms) m.setMatrixAt(i, O.matrix); }); for (const m of ms) m.instanceMatrix.needsUpdate = true; } }
@@ -416,7 +419,7 @@ const flames = inst(flameG.clone(), flameM, fl, glow, (e, o) => { o.position.set
 const flF = inst(flameG.clone(), flameM, floats, glow, (e, o) => { o.position.set(...e); o.scale.set(.13, .22, .13); }); fxAttr(flF, floats, () => [R(), R() * .5]);
 const aarti = Array.from({ length: 35 }, (_, i) => i), flA = inst(flameG.clone(), flameM, aarti, glow, () => { }); fxAttr(flA, aarti, () => [R(), .12]);
 const trayG = lathe([[0, .1], [.05, .1], [.05, .3], [.26, .36], [.27, .4], [.04, .42], [0, .42]], 14), tray = inst(trayG, new THREE.MeshStandardMaterial({ color: '#ffc75a', metalness: 1, roughness: .3 }), priests, crowd, () => { });
-const armG = new THREE.CapsuleGeometry(.042, .52, 3, 8).translate(0, .3, 0), arms = inst(armG, new THREE.MeshStandardMaterial({ roughness: .7, color: '#8a5638' }), priests, crowd, () => { });
+const armG = mergeGeometries([[new THREE.CapsuleGeometry(.04, .5, 3, 8).translate(0, .31, 0), '#8a5638'], [new THREE.CylinderGeometry(.062, .075, .27, 10).translate(0, .12, 0), '#f0761a'], [new THREE.SphereGeometry(.052, 10, 8).translate(0, .59, 0), '#8a5638']].map(([g, c]) => { const k = new THREE.Color(c); g.setAttribute('color', new THREE.BufferAttribute(new Float32Array(Array(g.attributes.position.count).fill([k.r, k.g, k.b]).flat()), 3)); return g; })), arms = inst(armG, new THREE.MeshStandardMaterial({ roughness: .75, vertexColors: true }), priests, crowd, () => { });
 const pools = [...diyas.map(d => [d[0], d[1] + .02, d[2] - .12, 1.15, 0]), ...litSpots.filter((_, i) => i % 21 === 0).map(d => [Math.round(d[0] * 20) / 20 - .27, PLAT + .02, -.95, 2.2, 0]), ...floats.map(d => [d[0], .05, d[2], 1.0, 0]), ...lanterns.map(l => [l[0] - Math.sin(l[3]) * .42, l[1] + .25, l[2] - Math.cos(l[3]) * .42, 3.4, 1, l[3]])];
 const poolM = inst(new THREE.PlaneGeometry(1, 1), glowM, pools, glow, (e, o) => { o.position.set(e[0], e[1], e[2]); if (e[4]) o.rotation.set(0, e[5], 0); else o.rotation.x = -Math.PI / 2; o.scale.setScalar(e[3]); }); poolM.renderOrder = 3; fxAttr(poolM, pools, e => [R(), order(e[0], e[1])]);
 // real lights near the lamps, so the walls light up
@@ -499,7 +502,7 @@ function animate(t) {
   for (const b of scene.userData.boats) { b.position.y = .12 + Math.sin(t * .9 + b.userData.ph) * .05; b.rotation.z = Math.sin(t * .7 + b.userData.ph) * .02; b.rotation.x = Math.sin(t * .8 + b.userData.ph * 2) * .035; }
   floats.forEach((e, i) => { O.position.set(e[0] + Math.sin(t * .25 + i) * .18, .03 + Math.sin(t * 1.1 + i * 2) * .015, e[2] + Math.cos(t * .2 + i * 1.7) * .15); O.rotation.set(0, i, 0); O.scale.setScalar(1); O.updateMatrix(); floatCup.setMatrixAt(i, O.matrix); O.position.y += .04; O.scale.set(.13, .22, .13); O.updateMatrix(); flF.setMatrixAt(i, O.matrix); }); floatCup.instanceMatrix.needsUpdate = flF.instanceMatrix.needsUpdate = true;
 }
-function poseAarti(w, t) { let n = 0; priests.forEach((p, i) => { const g = ss(0, 1, (w * 1.35 - p.delay) / .3), a = t * 1.25, hx = p.x + .3 + Math.sin(a) * .2, hy = p.y + 1.78 + Math.cos(a) * .2, hz = p.z + .38, sh = tmpV.set(p.x + .22, p.y + 1.5, p.z + .05), d = new THREE.Vector3(hx, hy, hz).sub(sh); O.position.copy(sh); O.scale.set(g, g * d.length() / .6, g); O.quaternion.setFromUnitVectors(up, d.normalize()); O.updateMatrix(); arms.setMatrixAt(i, O.matrix); O.position.set(hx, hy - .1, hz); O.rotation.set(0, 0, 0); O.scale.setScalar(g); O.updateMatrix(); tray.setMatrixAt(i, O.matrix); for (let k = 0; k < 7; k++) { const q = k / 6 * 6.283, r = k < 6 ? .2 : 0; O.position.set(hx + Math.cos(q) * r, hy + .3, hz + Math.sin(q) * r); O.scale.set(.1 * g, (k < 6 ? .2 : .32) * g, .1 * g); O.updateMatrix(); flA.setMatrixAt(n++, O.matrix); } }); for (const m of [arms, tray, flA]) m.instanceMatrix.needsUpdate = true; }
+function poseAarti(w, t) { let n = 0; priests.forEach((p, i) => { const g = ss(0, 1, (w * 1.35 - p.delay) / .3), a = t * 1.25, hx = p.x + .3 + Math.sin(a) * .2, hy = p.y + 1.78 + Math.cos(a) * .2, hz = p.z + .38, sh = tmpV.set(p.x + .21, p.y + 1.49, p.z + .01), d = new THREE.Vector3(hx, hy, hz).sub(sh); O.position.copy(sh); O.scale.set(g, g * d.length() / .6, g); O.quaternion.setFromUnitVectors(up, d.normalize()); O.updateMatrix(); arms.setMatrixAt(i, O.matrix); O.position.set(hx, hy - .1, hz); O.rotation.set(0, 0, 0); O.scale.setScalar(g); O.updateMatrix(); tray.setMatrixAt(i, O.matrix); for (let k = 0; k < 7; k++) { const q = k / 6 * 6.283, r = k < 6 ? .2 : 0; O.position.set(hx + Math.cos(q) * r, hy + .3, hz + Math.sin(q) * r); O.scale.set(.1 * g, (k < 6 ? .2 : .32) * g, .1 * g); O.updateMatrix(); flA.setMatrixAt(n++, O.matrix); } }); for (const m of [arms, tray, flA]) m.instanceMatrix.needsUpdate = true; }
 function apply(s, t) {
   base.visible = !s.detail; detail.visible = s.detail; for (const b of scene.userData.boats) b.visible = s.detail; crowd.visible = s.crowd > 0; if (crowd.visible) { poseCrowd(s.crowd, t); poseAarti(s.crowd, t); }
   for (const m of swap) m.material = m.userData.own ? m.userData.own[s.pbr ? 1 : 0] : MAT[m.userData.mat][s.pbr ? 'pbr' : 'flat'];
@@ -514,11 +517,28 @@ function apply(s, t) {
   parts.visible = s.parts > 0; uP.value = s.parts;
 }
 const DIRS = { side: 0, up: 1, down: 2 };
-function frame(seq, t) {
+/* The film: only the finished scene, no stages and no labels. Each shot moves from one camera to another:
+   [seconds, from [x,y,z], to [x,y,z], look from, look to, field of view from, to] */
+const FILM = [
+  [7.0, [-1.6, 1.25, 21], [-.5, 1.7, 15.5], [0, 5.2, -14], [0, 6.6, -14], 50, 50],      // low over the river, among the diyas
+  [5.5, [-4.6, 3.0, 5.0], [2.4, 3.4, 5.0], [-2.9, 3.1, -2], [1.4, 3.3, -2], 58, 58],    // along the aarti
+  [5.5, [1.3, 5.2, 3.6], [-.7, 9.4, 6.2], [0, 7.4, -9], [0, 13.6, -14], 50, 52],        // up the stairs and the tower
+  [5.5, [4.4, 8.6, 1.6], [2.6, 7.6, 4.2], [-6.6, 5.6, -14], [-5.2, 6.2, -14], 50, 50],  // across the crowd on the steps
+  [8.5, [.9, 5.6, 21], [0, 8.2, 31.5], [0, 8.4, -14], [0, 8.5, -14], 54.2, 54.2],       // pull back to the whole ghat
+];
+const FILM_LEN = FILM.reduce((a, s) => a + s[0], 0);
+function filmCam(T) {
+  let i = 0; while (i < FILM.length - 1 && T >= FILM[i][0]) T -= FILM[i++][0];
+  const [d, a, b, la, lb, fa, fb] = FILM[i], u = clamp(T / d), e = mix(u, u * u * (3 - 2 * u), .55), L = (p, q) => p.map((v, k) => mix(v, q[k], e));
+  camera.fov = mix(fa, fb, e); camera.updateProjectionMatrix(); camera.position.set(...L(a, b)); camera.lookAt(...L(la, lb)); camera.updateMatrixWorld();
+}
+const film = T => { frame(TOTAL - 1, T + 40, () => filmCam(T)); };
+
+function frame(seq, t, cam) {
   seq = clamp(seq, 0, TOTAL - 1e-4); renderer.info.reset();
   const hero = seq >= HERO_AT; let k = 8, u = 99; if (!hero) { k = 0; while (k < 8 && seq >= STARTS[k + 1]) k++; u = seq - STARTS[k]; }
   const e = seq / TOTAL, q = e * e * (3 - 2 * e) * .5 + e * .5, px = Math.sin(q * 3.1) * -1.3;
-  camera.position.set(px, mix(7.2, 7.9, q), mix(38, 28.5, q)); camera.lookAt(px * .25, mix(8.2, 8.3, q), -14); camera.updateMatrixWorld();
+  camera.position.set(px, mix(7.2, 7.9, q), mix(38, 28.5, q)); camera.lookAt(px * .25, mix(8.2, 8.3, q), -14); camera.updateMatrixWorld(); cam?.();
   animate(t);
   const s = stageState(k); let a = null, p = 1;
   if (k === 3) s.crowd = clamp(u / 2.0); if (k === 6) { s.night = ss(0, 1.9, u); s.lamps = clamp((u - 1.1) / 2.3); } if (k === 7) s.parts = ss(0, 1.3, u); if (k === 8) s.post = ss(0, 1.4, u);
@@ -541,7 +561,8 @@ makeLabels();
 const EXPORT = new URLSearchParams(location.search).has('export');
 if (EXPORT) {
   resize(+new URLSearchParams(location.search).get('export') || W); msg.className = 'off';
-  window.ghat = { TOTAL, STARTS, HERO_AT, people: scene.userData.people, frame, labels: v => showLabels = v, info: () => ({ ...renderer.info.render }), shot: (s, q = .95) => { frame(s, s + 5); return canvas.toDataURL('image/jpeg', q); } };
+  const isFilm = new URLSearchParams(location.search).has('film');
+  window.ghat = { TOTAL: isFilm ? FILM_LEN : TOTAL, STARTS, HERO_AT, people: scene.userData.people, frame, labels: v => showLabels = v, info: () => ({ ...renderer.info.render }), shot: (s, q = .95) => { isFilm ? film(s) : frame(s, s + 5); return canvas.toDataURL('image/jpeg', q); } };
 } else {
   let seq = 0, stop = TOTAL, playing = !matchMedia('(prefers-reduced-motion: reduce)').matches, clock = 0, last = 0, cur = -1, rec = null, slow = 0, n = 0;
   if (!playing) seq = TOTAL - 1;

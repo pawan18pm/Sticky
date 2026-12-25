@@ -1,6 +1,7 @@
 // Renders the full sequence frame by frame to an MP4 (exact 1080x1920, 30 fps, no dropped frames).
 //   npm i playwright three@0.180.0 @fontsource-variable/anek-latin   (ffmpeg must be installed)
-//   node render.mjs out.mp4            whole video
+//   node render.mjs out.mp4            whole video, stage by stage
+//   FILM=1 node render.mjs film.mp4    only the finished scene, as a short film
 //   node render.mjs shots/ 2 6.5 40    single frames at these seconds
 import { createRequire } from 'node:module'; import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path'; import { spawn } from 'node:child_process'; import { fileURLToPath } from 'node:url';
 const here = path.dirname(fileURLToPath(import.meta.url)), deps = process.env.DEPS || path.join(here, 'node_modules');
@@ -13,7 +14,7 @@ const b = await chromium.launch({ args: ['--use-angle=' + (process.env.ANGLE || 
 p.on('console', m => /error|warn/.test(m.type()) && !/ReadPixels/.test(m.text()) && console.error('[page]', m.text().slice(0, 1500))); p.on('pageerror', e => { console.error('[page]', e.stack); process.exit(1); });
 await p.route('https://cdn.jsdelivr.net/npm/three@0.180.0/**', r => r.fulfill({ path: path.join(deps, 'three', new URL(r.request().url()).pathname.split('three@0.180.0/')[1]), contentType: 'text/javascript', headers: { 'access-control-allow-origin': '*' } }));
 await p.route('https://fonts.googleapis.com/**', r => r.fulfill({ contentType: 'text/css', body: `@font-face{font-family:"Anek Latin";font-weight:100 800;src:url(data:font/woff2;base64,${fs.readFileSync(path.join(deps, '@fontsource-variable/anek-latin/files/anek-latin-latin-wght-normal.woff2')).toString('base64')})}` }));
-await p.goto(`http://127.0.0.1:${srv.address().port}/index.html?export=${SIZE}`); await p.waitForFunction('window.ghat', null, { timeout: 180000 });
+await p.goto(`http://127.0.0.1:${srv.address().port}/index.html?export=${SIZE}${process.env.FILM ? '&film' : ''}`); await p.waitForFunction('window.ghat', null, { timeout: 180000 });
 const meta = await p.evaluate(() => ({ total: ghat.TOTAL, people: ghat.people })); console.log(meta);
 const shot = async t => Buffer.from((await p.evaluate(t => ghat.shot(t), t)).split(',')[1], 'base64');
 if (times.length) { fs.mkdirSync(out, { recursive: true }); for (const t of times) { const s = Date.now(), d = await shot(+t); fs.writeFileSync(path.join(out, `t${(+t).toFixed(1).padStart(4, '0')}.jpg`), d); console.log(t, Date.now() - s, 'ms', JSON.stringify(await p.evaluate(() => ghat.info()))); } }
