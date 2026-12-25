@@ -554,7 +554,11 @@ if (EXPORT) {
     if (rec) return rec.stop(); if (!canvas.captureStream || !window.MediaRecorder) { note.textContent = 'This browser cannot record. Try Chrome or Edge.'; return; }
     const type = ['video/mp4;codecs=avc1.640028', 'video/webm;codecs=vp9', 'video/webm'].find(t => MediaRecorder.isTypeSupported(t)), chunks = []; resize(W); rec = new MediaRecorder(canvas.captureStream(30), { mimeType: type, videoBitsPerSecond: 16e6 });
     rec.ondataavailable = e => e.data.size && chunks.push(e.data);
-    rec.onstop = () => { rec = null; resize(want); const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(chunks, { type })); a.download = 'ghat-at-dusk.' + (type.includes('mp4') ? 'mp4' : 'webm'); a.click(); note.textContent = 'Recording finished. If no download started, open this page in its own browser tab.'; ui(); };
+    rec.onstop = async () => {
+      rec = null; resize(want); ui(); const data = new Blob(chunks, { type }), filename = 'ghat-at-dusk.' + (type.includes('mp4') ? 'mp4' : 'webm');
+      try { const d = await window.claude?.use?.('downloads'); if (d) { await d.save({ filename, data }); note.textContent = 'Recording saved.'; return; } } catch { note.textContent = 'The recording was not saved. Press Record to try again.'; return; }
+      const a = document.createElement('a'); a.href = URL.createObjectURL(data); a.download = filename; a.click(); note.textContent = 'Recording finished. Check your downloads.';
+    };
     seq = 0; stop = TOTAL; playing = true; rec.start(); note.textContent = 'Recording at 1080 × 1920. Keep this tab in front.'; ui();
   };
   $('list').onclick = e => { const b = e.target.closest('button'); if (b) go(+b.dataset.k); }; $('play').onclick = play; $('labels').onclick = lab; $('rec').onclick = record;
