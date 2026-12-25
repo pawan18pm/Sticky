@@ -456,7 +456,7 @@ function setLook(a, b, t) {
   hemi.color.copy(A.hs).lerp(B.hs, t); hemi.groundColor.copy(A.hg).lerp(B.hg, t); hemi.intensity = L('hi');
   skyU.top.value.copy(A.top).lerp(B.top, t); skyU.hor.value.copy(A.hor).lerp(B.hor, t); skyU.sunC.value.copy(A.sc).lerp(B.sc, t); skyU.cloud.value = L('cloud'); skyU.stars.value = L('stars');
   scene.fog.color.copy(A.fog).lerp(B.fog, t); scene.fog.near = L('fn'); scene.fog.far = L('ff');
-  scene.environment = ENV[t < .5 ? a : b]; scene.environmentIntensity = L('env') * (a === b ? 1 : mix(1, .35, 1 - Math.abs(t * 2 - 1)));
+  scene.environment = ENV[t < .5 ? a : b]; scene.environmentIntensity = L('env') * (a === b ? 1 : Math.abs(t * 2 - 1));
 }
 const ENV = {}; { const pm = new THREE.PMREMGenerator(renderer), es = new THREE.Scene(); es.add(new THREE.Mesh(sky.geometry, skyM)); for (const k in LOOK) { const L = LOOK[k]; skyU.top.value.copy(L.top); skyU.hor.value.copy(L.hor); skyU.sunC.value.copy(L.sc).multiplyScalar(k === 'night' ? 1 : 5); skyU.sunD.value.copy(L.sd); skyU.cloud.value = L.cloud; skyU.stars.value = 0; let warm; if (k === 'night') { warm = new THREE.Mesh(new THREE.BoxGeometry(120, 26, 1), new THREE.MeshBasicMaterial({ color: new THREE.Color(1.5, .55, .16) })); warm.position.set(0, 0, -90); es.add(warm); } ENV[k] = pm.fromScene(es, .02, 1, 400).texture; if (warm) es.remove(warm); } }
 
